@@ -1,41 +1,63 @@
-# 🤖 Chat with PDFs and SkillUp
+# DocuBot
 
-An AI-powered document assistant that allows users to upload PDF documents and interact with their content through natural language queries.
+DocuBot is a Streamlit application for asking grounded questions about one or more PDF documents.
 
-The application uses Google's Gemini AI models to understand document content and generate intelligent, context-based responses.
+## Features
 
-## ✨ Features
+- Multiple PDF uploads
+- Page-number-aware text extraction
+- Configurable Gemini 2.5 Flash responses
+- Exact-text fallback mode when no API key is configured
+- Context and file-size limits
+- Streamlit chat interface
+- Clear separation between configuration and source code
 
-- 📄 Upload PDF documents
-- 💬 Ask questions about uploaded PDFs
-- 🤖 AI-powered responses using Google Gemini
-- 🔍 Retrieve relevant information from document content
-- 📚 Interact with documents using natural language
+## Requirements
 
-## 🛠️ Technology
+- Python 3.11 or newer
+- A Google Gemini API key for AI answers
 
-- Google Gemini AI
-- PDF document processing
-- Natural Language Interaction
+## Setup
 
-## 🚀 How It Works
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+cp .env.example .env
+```
 
-1. Upload a PDF document.
-2. Enter a question related to the document.
-3. The application processes the document content.
-4. Gemini AI generates a relevant response.
-5. Continue asking questions and exploring the document.
+Edit `.env` and add a newly generated key:
 
-## 🎯 Purpose
+```dotenv
+GOOGLE_API_KEY=your_new_key
+GEMINI_MODEL=gemini-2.5-flash
+```
 
-The goal of this project is to make reading, understanding, and extracting information from PDF documents easier through AI-powered conversations.
+## Run
 
-## 👨‍💻 Author
+```bash
+streamlit run app.py
+```
 
-**GOKU-999**
+Open the local URL printed by Streamlit.
 
-[GitHub Profile](https://github.com/GOKU-999)
+## Security
 
----
+A Google API key was previously committed to this repository. It must be revoked and replaced immediately in Google Cloud before this project is deployed.
 
-⭐ Thanks for visiting this repository!
+Never commit `.env` or real credentials. The `.env.example` file contains placeholders only.
+
+## Limits
+
+- 25 MB per PDF
+- 100 pages per PDF
+- 24,000 characters of combined context
+- Selectable text is required; scanned PDFs need OCR first
+
+## Project structure
+
+- `app.py` — application, PDF processing, and response logic
+- `htmlTemplates.py` — application CSS
+- `requirements.txt` — Python dependencies
+- `.env.example` — safe environment variable template
